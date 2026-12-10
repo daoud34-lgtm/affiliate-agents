@@ -1,4 +1,4 @@
-"""Usine a videos d'affiliation : texte -> voix off TTS + sous-titres + fond anime -> MP4 vertical."""
+"""Usine a videos v2 : voix off TTS + avatar parlant anime + sous-titres dynamiques -> MP4 9:16."""
 import argparse
 import asyncio
 import json
@@ -16,7 +16,17 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).parent
 OUT = ROOT / "output"
 FONT_BOLD = ROOT / "assets" / "fonts" / "DejaVuSans-Bold.ttf"
-FONT_REG = ROOT / "assets" / "fonts" / "DejaVuSans.ttf"
+AVATAR_DIR = ROOT / "assets" / "avatar"
+AVATAR_STATES = {
+    "closed": "avatar_closed.jpg",
+    "half": "avatar_half.jpg",
+    "open": "avatar_open.jpg",
+}
+
+W, H = 720, 1280
+FPS = 30
+CARD_W = CARD_H = 400
+CARD_RADIUS = 30
 
 
 def load_plan():
@@ -61,7 +71,7 @@ async def synth_beat(text: str, voice: str, mp3_path: Path):
     return words
 
 
-def chunk_captions(words, max_words=3, max_chars=18):
+def chunk_captions(words, max_words=3, max_chars=20):
     chunks = []
     current = []
     for wd in words:
@@ -75,27 +85,24 @@ def chunk_captions(words, max_words=3, max_chars=18):
     if current:
         chunks.append(current)
     out = []
-    for i, ch in enumerate(chunks):
-        start = ch[0]["start"]
-        end = ch[-1]["start"] + ch[-1]["dur"]
+    for ch in chunks:
         out.append(
             {
                 "words": ch,
-                "start": start,
-                "end": end,
+                "start": ch[0]["start"],
+                "end": ch[-1]["start"] + ch[-1]["dur"],
                 "text": " ".join(w["text"] for w in ch),
             }
         )
     for i, ch in enumerate(out):
         nxt = out[i + 1]["start"] if i + 1 < len(out) else None
         if nxt is not None:
-            ch["end"] = min(ch["end"] + 0.25, nxt)
+            ch["end"] = min(ch["end"] + 0.3, nxt)
     return out
 
 
-def build_full_audio(beat_wavs, out_path: Path, gap=0.35, lead=0.4, tail=0.6):
-    first = beat_wavs[0]
-    with wave.open(str(first), "rb") as w:
+def build_full_audio(beat_wavs, out_path: Path, gap=0.3, lead=0.35, tail=0.5):
+    with wave.open(str(beat_wavs[0]), "rb") as w:
         params = w.getparams()
         framerate = w.getframerate()
         sampwidth = w.getsampwidth()
@@ -154,19 +161,19 @@ def wrap_text(draw, text, font, max_w):
     return lines
 
 
-def draw_centered(draw, text, font, y, fill, stroke, max_w, highlight_from=None, highlight_word=None):
-    lines = wrap_text(draw, text, font, max_w)
-    line_h = font.size + int(font.size * 0.35)
-    total_h = line_h * len(lines)
-    y0 = y - total_h // 2
-    for li, line in enumerate(lines):
-        tw = draw.textlength(line, font=font)
-        draw.text(((W - tw) / 2, y0 + li * line_h), line, font=font, fill=fill, stroke_width=6, stroke_fill=stroke)
-    return y0 + total_h
-
-
-W, H = 720, 1280
-FPS = 24
+def load_avatar_cards(card_w, card_h):
+    cards = {}
+    mask = Image.new("L", (card_w, card_h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, card_w - 1, card_h - 1], radius=CARD_RADIUS, fill=255)
+    for name, fname in AVATAR_STATES.items():
+        im = Image.open(AVATAR_DIR / fname).convert("RGB")
+        im = im.resize((1024, 768), Image.LANCZOS)
+        crop = im.crop((150, 10, 874, 734))
+        card = crop.resize((card_w, card_h), Image.LANCZOS)
+        final = Image.new("RGB", (card_w, card_h))
+        final.paste(card, (0, 0), mask)
+        cards[name] = final
+    return cards
 
 
 def render_video(video, cfg, workdir: Path):
@@ -176,26 +183,24 @@ def render_video(video, cfg, workdir: Path):
     height = cfg.get("height", H)
     c1 = hex_to_rgb(video["palette"][0])
     c2 = hex_to_rgb(video["palette"][1])
+    accent = hex_to_rgb(video.get("accent", "#FFD400"))
 
-    beats = []
     texts = [b["text"] for b in video["beats"]] + [video["cta"]]
     kws = [b["kw"] for b in video["beats"]] + ["BIO"]
-    beat_mp3s, beat_wavs = [], []
-    timings = []
+
+    beat_wavs, timings = [], []
     for i, text in enumerate(texts):
         mp3 = workdir / f"beat_{i:02d}.mp3"
         words = asyncio.run(synth_beat(text, voice, mp3))
         wav = workdir / f"beat_{i:02d}.wav"
         mp3_to_wav(mp3, wav)
-        dur = wav_duration(wav)
-        timings.append((dur, words, kws[i]))
-        beat_mp3s.append(mp3)
+        timings.append((wav_duration(wav), words, kws[i]))
         beat_wavs.append(wav)
 
     full_wav = workdir / "full.wav"
     build_full_audio(beat_wavs, full_wav)
 
-    t_cursor = 0.4
+    t_cursor = 0.35
     segments = []
     for dur, words, kw in timings:
         offset_words = [
@@ -206,45 +211,85 @@ def render_video(video, cfg, workdir: Path):
                 "kw": kw,
                 "start": t_cursor,
                 "end": t_cursor + dur,
+                "words": offset_words,
                 "chunks": chunk_captions(offset_words),
             }
         )
-        t_cursor += dur + 0.35
-    total = t_cursor + 0.6
+        t_cursor += dur + 0.3
+    total = t_cursor + 0.5
 
     frames_dir = workdir / "frames"
     frames_dir.mkdir(exist_ok=True)
     bases = [
-        make_base_gradient(int(width * 1.2), int(height * 1.2), c1, c2, seed=f"{video['id']}-{i}")
+        make_base_gradient(int(width * 1.25), int(height * 1.25), c1, c2, seed=f"{video['id']}-{i}")
         for i in range(len(segments))
     ]
-    kw_font = ImageFont.truetype(str(FONT_BOLD), 92)
-    cap_font = ImageFont.truetype(str(FONT_BOLD), 54)
+    avatar_cards = load_avatar_cards(CARD_W, CARD_H)
+    kw_fonts = {
+        s: ImageFont.truetype(str(FONT_BOLD), s) for s in (76, 84, 92, 100)
+    }
+    cap_font = ImageFont.truetype(str(FONT_BOLD), 56)
     dummy = ImageDraw.Draw(Image.new("RGB", (10, 10)))
 
-    frame_idx = 0
+    card_x = (width - CARD_W) // 2
+    base_card_y = height - CARD_H + 70
     n_frames = int(total * fps)
+
     for fi in range(n_frames):
         t = fi / fps
         started = [s for s in segments if s["start"] <= t]
-        seg = started[-1] if started else segments[0]
-        seg_idx = segments.index(seg)
-        base = bases[seg_idx]
+        seg_idx = segments.index(started[-1]) if started else 0
+        seg = segments[seg_idx]
+
         progress = min(1.0, (t - seg["start"]) / max(0.1, seg["end"] - seg["start"]))
-        zoom = 1.0 + 0.12 * progress
-        bw, bh = base.size
+        zoom = 1.02 + 0.10 * progress
+
+        active_word = None
+        recent_word = None
+        for wd in seg["words"]:
+            if wd["start"] <= t < wd["start"] + max(wd["dur"], 0.09) + 0.02:
+                active_word = wd
+            if wd["start"] <= t:
+                recent_word = wd
+        if active_word:
+            zoom += 0.035 * math.exp(-(t - active_word["start"]) * 7.0)
+
+        bw, bh = bases[seg_idx].size
         cw, ch = int(width / zoom), int(height / zoom)
         cx, cy = bw // 2, bh // 2
         box = (cx - cw // 2, cy - ch // 2, cx + cw // 2, cy + ch // 2)
-        frame = base.crop(box).resize((width, height), Image.LANCZOS)
+        bg = bases[seg_idx].crop(box).resize((width, height), Image.LANCZOS)
+
+        fade_dur = 0.22
+        if seg_idx > 0 and (t - seg["start"]) < fade_dur:
+            alpha = 1.0 - (t - seg["start"]) / fade_dur
+            prev = segments[seg_idx - 1]
+            pb = bases[seg_idx - 1]
+            pw, ph = pb.size
+            pcw, pch = int(width / 1.12), int(height / 1.12)
+            pbox = (pw // 2 - pcw // 2, ph // 2 - pch // 2, pw // 2 + pcw // 2, ph // 2 + pch // 2)
+            prev_bg = pb.crop(pbox).resize((width, height), Image.LANCZOS)
+            bg = Image.blend(bg, prev_bg, alpha)
+
+        frame = bg.copy()
         d = ImageDraw.Draw(frame)
 
-        kw_lines = wrap_text(dummy, seg["kw"], kw_font, width - 80)
-        line_h = kw_font.size + 18
-        ky = int(height * 0.24) - (len(kw_lines) * line_h) // 2
+        since_beat = t - seg["start"]
+        kw_size = 100 if since_beat < 0.12 else (92 if since_beat < 0.24 else 84)
+        kw_font = kw_fonts[kw_size]
+        kw_lines = wrap_text(dummy, seg["kw"], kw_font, width - 90)
+        line_h = kw_font.size + 14
+        ky = int(height * 0.17) - (len(kw_lines) * line_h) // 2
         for line in kw_lines:
             tw = d.textlength(line, font=kw_font)
-            d.text(((width - tw) / 2, ky), line, font=kw_font, fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
+            d.text(
+                ((width - tw) / 2, ky),
+                line,
+                font=kw_font,
+                fill=(255, 255, 255),
+                stroke_width=8,
+                stroke_fill=(0, 0, 0),
+            )
             ky += line_h
 
         chunk = None
@@ -257,32 +302,58 @@ def render_video(video, cfg, workdir: Path):
             if past:
                 chunk = past[-1]
         if chunk:
-            cy2 = int(height * 0.72)
-            lines = wrap_text(dummy, chunk["text"], cap_font, width - 100)
-            line_h = cap_font.size + 16
-            y0 = cy2 - (len(lines) * line_h) // 2
-            for line in lines:
+            cap_lines = wrap_text(dummy, chunk["text"], cap_font, width - 90)
+            cap_line_h = cap_font.size + 14
+            y0 = int(height * 0.665) - (len(cap_lines) * cap_line_h) // 2
+            for line in cap_lines:
                 tw = d.textlength(line, font=cap_font)
                 x = (width - tw) / 2
                 d.text((x, y0), line, font=cap_font, fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))
-                y0 += line_h
+                y0 += cap_line_h
 
-            word = next((w for w in chunk["words"] if w["start"] <= t < w["start"] + w["dur"]), None)
+            word = None
+            for wd in chunk["words"]:
+                if wd["start"] <= t < wd["start"] + max(wd["dur"], 0.09) + 0.02:
+                    word = wd
+                    break
             if word:
-                wy0 = cy2 - (len(lines) * line_h) // 2
-                for line in lines:
+                wy0 = int(height * 0.665) - (len(cap_lines) * cap_line_h) // 2
+                for line in cap_lines:
                     tokens = line.split()
                     tw = d.textlength(line, font=cap_font)
                     x = (width - tw) / 2
                     for tok in tokens:
                         wtw = d.textlength(tok + " ", font=cap_font)
                         if tok.strip(".,!?") == word["text"].strip(".,!?"):
-                            d.text((x, wy0), tok, font=cap_font, fill=(255, 210, 0), stroke_width=6, stroke_fill=(0, 0, 0))
+                            d.text((x, wy0), tok, font=cap_font, fill=accent, stroke_width=6, stroke_fill=(0, 0, 0))
                         x += wtw
-                    wy0 += line_h
+                    wy0 += cap_line_h
 
-        frame.save(frames_dir / f"{frame_idx:05d}.jpg", quality=88)
-        frame_idx += 1
+        dy = int(5 * math.sin(2 * math.pi * t / 2.6))
+        breathe = 1.0 + 0.006 * math.sin(2 * math.pi * t / 3.4)
+        cw2 = int(CARD_W * breathe)
+        card = avatar_cards["closed"]
+        if active_word:
+            phase = (t * 8.5) % 2.0
+            card = avatar_cards["open"] if phase < 1.0 else avatar_cards["half"]
+        card = card.resize((cw2, cw2), Image.LANCZOS)
+        mx = card_x - (cw2 - CARD_W) // 2
+        my = base_card_y + dy - (cw2 - CARD_H) // 2
+        frame.paste(card, (mx, my))
+        d = ImageDraw.Draw(frame)
+        d.rounded_rectangle(
+            [mx, my, mx + cw2 - 1, my + cw2 - 1],
+            radius=CARD_RADIUS,
+            outline=(255, 255, 255),
+            width=4,
+        )
+
+        bar_h = 12
+        prog = t / total
+        d.rounded_rectangle([0, 0, width, bar_h], radius=0, fill=(30, 30, 40))
+        d.rounded_rectangle([0, 0, int(width * prog), bar_h], radius=0, fill=accent)
+
+        frame.save(frames_dir / f"{fi:05d}.jpg", quality=88)
 
     out_path = OUT / f"{video['id']}.mp4"
     out_path.parent.mkdir(exist_ok=True)
@@ -292,7 +363,7 @@ def render_video(video, cfg, workdir: Path):
             "-framerate", str(fps),
             "-i", str(frames_dir / "%05d.jpg"),
             "-i", str(full_wav),
-            "-c:v", "libx264", "-preset", "medium", "-crf", "23",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "22",
             "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k",
             "-shortest",

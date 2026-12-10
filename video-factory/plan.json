@@ -1,166 +1,197 @@
 {
   "voice": "fr-FR-HenriNeural",
-  "fps": 24,
+  "fps": 30,
   "width": 720,
   "height": 1280,
   "videos": [
     {
       "id": "video-01",
-      "title": "Je crée un site pro en 10 minutes (sans coder)",
+      "title": "Créer un site pro en 10 minutes : les 4 étapes",
       "product": "Framer",
       "palette": ["#0F172A", "#4C1D95"],
+      "accent": "#FFD400",
       "beats": [
-        { "kw": "10 MINUTES", "text": "Aujourd'hui, je crée un vrai site professionnel en dix minutes, sans écrire une seule ligne de code. Chrono lancé." },
-        { "kw": "TEMPLATE", "text": "Je pars d'un template Framer. Je change la palette, les textes, les images. Trois clics, rien de plus." },
-        { "kw": "RÉSULTAT", "text": "Et voilà le résultat. Un site responsive, rapide, hébergement inclus, prêt à publier." }
+        { "kw": "4 ÉTAPES", "text": "Voici comment créer un vrai site professionnel en dix minutes, sans coder. Quatre étapes, je te montre tout." },
+        { "kw": "ÉTAPE 1 : TEMPLATE", "text": "Étape un : ouvre Framer, clique sur Nouveau site, et choisis un template gratuit. Ne réfléchis pas trop : tu pourras tout changer après." },
+        { "kw": "ÉTAPE 2 : LES TEXTES", "text": "Étape deux : remplace les textes. Un titre qui dit ce que tu fais et pour qui, en une phrase. Trois lignes maximum : personne ne lit les pavés." },
+        { "kw": "ÉTAPE 3 : L'IDENTITÉ", "text": "Étape trois : change la palette et les photos. Deux couleurs, une seule police. C'est la cohérence qui fait pro, pas la quantité d'effets." },
+        { "kw": "ÉTAPE 4 : PUBLIER", "text": "Étape quatre : clique sur Publier. Ton site est en ligne avec hébergement et certificat de sécurité inclus. Dix minutes, c'est fait." }
       ],
-      "cta": "L'essai gratuit est dans ma bio. Abonne-toi, je documente tout.",
+      "cta": "L'essai gratuit est dans ma bio. Demain, je te montre comment mettre ton propre nom de domaine.",
       "hashtags": ["#sanscode", "#siteweb", "#framer", "#tuto", "#entrepreneur"]
     },
     {
       "id": "video-02",
-      "title": "Framer vs Webflow en 60 secondes",
+      "title": "Framer vs Webflow : le test pour choisir en 60 s",
       "product": "Framer",
       "palette": ["#111827", "#0E7490"],
+      "accent": "#34D399",
       "beats": [
-        { "kw": "FRAMER OU WEBFLOW", "text": "Framer ou Webflow ? Tu choisis mal, et tu perds six mois. Soixante secondes pour trancher." },
-        { "kw": "FRAMER", "text": "Framer : design fluide, animations ultra simples, idéal pour un portfolio ou une landing page. Deux jours pour apprendre." },
-        { "kw": "WEBFLOW", "text": "Webflow : plus technique, mais un CMS puissant. Blogs, gros sites, projets sérieux. Deux semaines pour apprendre." },
-        { "kw": "VERDICT", "text": "Tu débutes et tu veux un beau site vite : Framer. Tu veux en faire ton métier : Webflow." }
+        { "kw": "LE VRAI TEST", "text": "Framer ou Webflow ? J'ai fait le même site sur les deux. Voici les trois différences qui doivent décider pour toi." },
+        { "kw": "1. L'APPRENTISSAGE", "text": "Un : l'apprentissage. Framer, deux jours pour être à l'aise. Webflow, deux semaines, parce que tu contrôles chaque détail technique." },
+        { "kw": "2. LE PRIX", "text": "Deux : le prix. Framer à partir de dix dollars par mois. Webflow à partir de quatorze, et l'abonnement est par site, pas par compte." },
+        { "kw": "3. LE PROJET", "text": "Trois : ton projet. Portfolio, landing page, site vitrine : Framer. Blog avec beaucoup d'articles, site complexe, clients exigeants : Webflow." },
+        { "kw": "MON CONSEIL", "text": "Mon conseil : commence par Framer cette semaine. Si tu bloque sur un besoin précis, passe à Webflow à ce moment-là, pas avant." }
       ],
-      "cta": "Les liens d'essai gratuit des deux sont dans ma bio. Dis-moi en commentaire lequel tu choisis.",
+      "cta": "Les deux liens d'essai gratuit sont dans ma bio. Tu pars sur lequel ? Dis-le en commentaire.",
       "hashtags": ["#framer", "#webflow", "#sanscode", "#comparatif", "#siteweb"]
     },
     {
       "id": "video-03",
-      "title": "Ton CV devient un site web en 10 minutes",
+      "title": "Ton CV devient un site web : étape par étape",
       "product": "Carrd",
       "palette": ["#1E1B4B", "#7C3AED"],
+      "accent": "#FDE047",
       "beats": [
-        { "kw": "CV EN PDF ? NON.", "text": "Un recruteur demande votre portfolio. Vous envoyez un PDF ? Voici la version web, en dix minutes." },
-        { "kw": "CARRD", "text": "J'ouvre Carrd, je prends un template minimal, je colle mon expérience, ma photo, un bouton de contact." },
-        { "kw": "LE LIEN", "text": "Résultat : un lien tonnom.carrd.co à mettre directement sur LinkedIn. Zéro euro pour commencer." }
+        { "kw": "FINI LE PDF", "text": "Un recruteur demande votre portfolio. Arrêtez d'envoyer un PDF. Voici comment créer votre site personnel en dix minutes." },
+        { "kw": "ÉTAPE 1 : CARRD", "text": "Étape un : va sur Carrd et crée un compte gratuit. Choisis le template Portfolio. Il y a une page, une photo, des sections : tout est prêt." },
+        { "kw": "ÉTAPE 2 : LE CONTENU", "text": "Étape deux : mets ton expérience en trois points maximum par poste. Ajoute une phrase de présentation et un vrai bouton de contact, pas juste un email noyé dans le texte." },
+        { "kw": "ÉTAPE 3 : LE LIEN", "text": "Étape trois : publie. Tu obtiens un lien tonnom.carrd.co. Gratuit. Et pour dix-neuf dollars par an, tu branches ton propre nom de domaine." },
+        { "kw": "L'EFFET", "text": "Résultat : quand le recruteur clique sur ton profil, il tombe sur un site, pas sur un fichier. C'est ça qui te différencie des quatre-vingt-dix-neuf autres CV." }
       ],
-      "cta": "Template et lien dans la bio. Ton CV mérite mieux qu'un PDF.",
+      "cta": "Le lien Carrd est dans ma bio. Poste le tien en commentaire quand il est en ligne.",
       "hashtags": ["#carrd", "#cv", "#portfolio", "#linkedin", "#freelance"]
     },
     {
       "id": "video-04",
-      "title": "Webflow : ce que personne ne te dit au début",
+      "title": "Webflow : 3 pièges qui font perdre des semaines",
       "product": "Webflow",
       "palette": ["#0C1A2B", "#1D4ED8"],
+      "accent": "#F87171",
       "beats": [
-        { "kw": "ATTENTION", "text": "Webflow est génial, mais trois pièges font perdre des semaines aux débutants. Les voici." },
-        { "kw": "PIÈGE 1", "text": "Premier piège : le prix est par site, pas par compte. Trois sites, c'est trois abonnements." },
-        { "kw": "PIÈGE 2", "text": "Deuxième piège : vouloir tout personnaliser dès le premier jour. Commence par cloner un template." },
-        { "kw": "PIÈGE 3", "text": "Troisième piège : ignorer le responsive. La moitié de tes visiteurs sont sur mobile. Vérifie en permanence." }
+        { "kw": "3 PIÈGES", "text": "Webflow est l'outil le plus puissant sans code. Mais ces trois pièges font perdre des semaines aux débutants." },
+        { "kw": "PIÈGE 1 : LE PRIX", "text": "Piège numéro un : le prix est par site. Un site Basic à quatorze dollars, un deuxième site, encore quatorze dollars. Trois projets, c'est trois abonnements." },
+        { "kw": "PIÈGE 2 : LE PERFECTIONNISME", "text": "Piège numéro deux : vouloir tout comprendre avant de commencer. La bonne méthode : clone un template gratuit, change le contenu, publie. Tu apprendras en modifiant, pas en regardant des tutos pendant un mois." },
+        { "kw": "PIÈGE 3 : LE MOBILE", "text": "Piège numéro trois : construire uniquement sur l'écran d'ordinateur. Plus de la moitié de tes visiteurs seront sur téléphone. Vérifie la vue mobile à chaque section, pas à la fin." },
+        { "kw": "LA RÈGLE D'OR", "text": "Retiens ça : un site publié imparfait vaut mille fois mieux qu'un site parfait resté sur ton ordinateur." }
       ],
-      "cta": "L'essai gratuit Webflow est dans ma bio, et la suite arrive. Abonne-toi.",
+      "cta": "L'essai gratuit Webflow est dans ma bio. Abonne-toi, la suite du tuto arrive.",
       "hashtags": ["#webflow", "#nocode", "#tuto", "#webdesign", "#astuce"]
     },
     {
       "id": "video-05",
-      "title": "Le site d'un restaurant à 0 €",
+      "title": "Un restaurant sans site perd des clients : le tuto",
       "product": "Carrd",
       "palette": ["#1A1206", "#C2410C"],
+      "accent": "#FDBA74",
       "beats": [
-        { "kw": "0 EURO", "text": "Un restaurant sans site perd des clients chaque jour. Voici le site complet, à zéro euro." },
-        { "kw": "LE MENU", "text": "Sur Carrd : le menu, les horaires, la carte Google Maps et le bouton réserver, sur une seule page." },
-        { "kw": "EN LIGNE", "text": "Publié en cinq minutes. Et pour un domaine propre, c'est dix-neuf dollars par an." }
+        { "kw": "LE PROBLÈME", "text": "Quand quelqu'un cherche un restaurant, il regarde son téléphone. Pas de site, pas de menu visible : il va chez le concurrent d'à côté." },
+        { "kw": "CE QU'IL FAUT", "text": "Voici ce dont un restaurant a besoin : une seule page. Le menu en photos, les horaires, l'adresse avec la carte, et un gros bouton Appeler ou Réserver." },
+        { "kw": "LE TUTO", "text": "Sur Carrd : prends le template Restaurant, mets tes photos de plats, colle tes horaires, ajoute le bloc Google Maps, et un bouton WhatsApp. Une heure de travail, tout compris." },
+        { "kw": "LE PRIX", "text": "Zéro euro pour tester. Dix-neuf dollars par an pour un domaine propre comme lepetitbistrot.fr. C'est moins cher qu'une seule annonce imprimée." },
+        { "kw": "LE BONUS", "text": "Et le vrai bonus : le site apparaît dans Google. Des clients que tu n'aurais jamais eus autrement, chaque semaine." }
       ],
       "cta": "Le lien Carrd est dans ma bio. Envoie cette vidéo au restaurateur près de chez toi.",
       "hashtags": ["#restaurant", "#siteweb", "#carrd", "#commerce", "#tuto"]
     },
     {
       "id": "video-06",
-      "title": "3 outils pour créer un site gratuitement en 2025",
+      "title": "3 outils pour un site gratuit : lequel pour toi",
       "product": "Framer",
       "palette": ["#042F2E", "#10B981"],
+      "accent": "#A7F3D0",
       "beats": [
-        { "kw": "3 OUTILS", "text": "Trois outils pour créer un site gratuitement en 2025. Le deuxième m'a surpris." },
-        { "kw": "NUMÉRO 3", "text": "Numéro trois : Webflow. Le plus puissant, mais le plus long à apprendre." },
-        { "kw": "NUMÉRO 2", "text": "Numéro deux : Framer. Le plus beau rendu, et le plus rapide à prendre en main." },
-        { "kw": "NUMÉRO 1", "text": "Numéro un pour un site simple : Carrd. Une page, dix minutes, dix-neuf dollars par an." }
+        { "kw": "3 OUTILS TESTÉS", "text": "J'ai testé les trois meilleurs outils pour créer un site gratuitement en 2025. Voici lequel choisir selon ton projet." },
+        { "kw": "WEBFLOW", "text": "Webflow : le plus puissant. Blog, centaines d'articles, e-commerce léger. Mais compte deux semaines d'apprentissage. C'est l'outil des futurs pros du web." },
+        { "kw": "FRAMER", "text": "Framer : le plus beau rendu. Animations fluides, design moderne, deux jours pour apprendre. Parfait pour un portfolio ou une vitrine qui impressionne." },
+        { "kw": "CARRD", "text": "Carrd : le plus simple. Une seule page, dix minutes de montage, dix-neuf dollars par an tout compris. Idéal pour une landing page ou un CV en ligne." },
+        { "kw": "MON VERDICT", "text": "Mon verdict : Landing page ou CV, Carrd. Beau site vitrine, Framer. Gros projet ou métier, Webflow. Les trois ont un plan gratuit : teste avant de choisir." }
       ],
-      "cta": "Les trois liens sont dans ma bio. Lequel tu veux voir en tutoriel complet ?",
+      "cta": "Les trois liens gratuits sont dans ma bio. Lequel tu veux voir en tutoriel complet ?",
       "hashtags": ["#sanscode", "#siteweb", "#gratuit", "#outils", "#entrepreneur"]
     },
     {
       "id": "video-07",
-      "title": "5 erreurs que font tous les débutants sur Webflow",
+      "title": "5 erreurs de débutant sur Webflow (et les corrections)",
       "product": "Webflow",
       "palette": ["#190D1F", "#9333EA"],
+      "accent": "#F0ABFC",
       "beats": [
-        { "kw": "5 ERREURS", "text": "Cinq erreurs que font tous les débutants sur Webflow. La quatrième est la pire." },
-        { "kw": "ERREURS 1-2", "text": "Un : vouloir tout customiser dès le premier jour. Deux : oublier le responsive mobile." },
-        { "kw": "ERREURS 3-4", "text": "Trois : zéro SEO de base, donc titre et description de page. Quatre : tout recommencer au lieu d'améliorer." },
-        { "kw": "ERREUR 5", "text": "Cinq : ne jamais publier. Un site à soixante pour cent en ligne bat un site parfait resté dans ton ordinateur." }
+        { "kw": "5 ERREURS", "text": "J'ai analysé les premiers sites de débutants sur Webflow. Voici les cinq erreurs qui reviennent toujours, et comment les corriger." },
+        { "kw": "ERREURS 1 ET 2", "text": "Erreur un : tout personnaliser dès le premier jour. Correction : clone un template et modifie-le. Erreur deux : ignorer le mobile. Correction : vérifie la vue téléphone à chaque section." },
+        { "kw": "ERREURS 3 ET 4", "text": "Erreur trois : zéro référencement. Correction : remplis le titre et la description de chaque page, c'est cinq minutes. Erreur quatre : tout recommencer à zéro à chaque projet au lieu d'améliorer l'existant." },
+        { "kw": "ERREUR 5", "text": "Erreur cinq, la pire : ne jamais publier. Tu peaufines pendant des mois en local. Publie à soixante pour cent, corrige en ligne avec de vrais retours." },
+        { "kw": "LE RÉSUMÉ", "text": "En résumé : template, mobile, SEO de base, améliore au lieu de refaire, et publie vite. Fais ça et tu es déjà devant quatre-vingt-dix pour cent des débutants." }
       ],
-      "cta": "L'essai gratuit est dans ma bio. Sauvegarde cette vidéo pour ta première semaine.",
+      "cta": "L'essai gratuit est dans ma bio. Enregistre cette vidéo pour ta première semaine.",
       "hashtags": ["#webflow", "#erreurs", "#webdesign", "#debutant", "#tuto"]
     },
     {
       "id": "video-08",
-      "title": "Pourquoi j'ai quitté Wix pour Framer",
+      "title": "Pourquoi j'ai quitté Wix après 3 ans",
       "product": "Framer",
       "palette": ["#111827", "#DC2626"],
+      "accent": "#FCA5A5",
       "beats": [
-        { "kw": "J'AI QUITTÉ WIX", "text": "Pourquoi j'ai quitté Wix après trois ans. Et ce que j'utilise maintenant." },
-        { "kw": "LE PROBLÈME", "text": "Sites lents, templates datés, et un abonnement qui grimpe chaque année pour les vraies fonctionnalités." },
-        { "kw": "FRAMER", "text": "Framer : rendu moderne, animations natives, export propre, et l'essai gratuit suffit pour démarrer." },
-        { "kw": "LE SEUL BÉMOL", "text": "Moins d'extensions que Wix. Mais pour un beau site vitrine, c'est sans comparaison." }
+        { "kw": "3 ANS SUR WIX", "text": "J'ai passé trois ans sur Wix avant de tout migrer. Voici ce qui m'a fait partir, et ce qui m'a retenu jusqu'ici." },
+        { "kw": "LE PROBLÈME 1", "text": "Premier problème : la lenteur. Mon site mettait plus de quatre secondes à charger sur mobile. Chaque seconde de plus, c'est des visiteurs qui partent." },
+        { "kw": "LE PROBLÈME 2", "text": "Deuxième problème : le prix qui grimpe. L'abonnement de base ne suffit pas : il faut la formule du dessus pour enlever la publicité et avoir un vrai domaine." },
+        { "kw": "CE QUE J'UTILISE", "text": "Aujourd'hui, je suis sur Framer. Le site charge en moins d'une seconde, les animations sont natives, et le rendu est d'un autre niveau." },
+        { "kw": "LE SEUL BÉMOL", "text": "Le seul bémol : moins d'extensions que Wix. Mais si tu veux un beau site vitrine rapide, il n'y a plus de débat." }
       ],
-      "cta": "Le lien d'essai Framer est dans ma bio. Tu veux le comparatif complet ? Dis-le en commentaire.",
+      "cta": "Le lien d'essai Framer est dans ma bio. Tu veux le comparatif chiffré complet ? Dis-le en commentaire.",
       "hashtags": ["#wix", "#framer", "#sanscode", "#comparatif", "#siteweb"]
     },
     {
       "id": "video-09",
-      "title": "Le meilleur outil pour un site d'une seule page",
+      "title": "Site d'une seule page : l'outil qu'il te faut",
       "product": "Carrd",
       "palette": ["#0F172A", "#0EA5E9"],
+      "accent": "#7DD3FC",
       "beats": [
-        { "kw": "ONE PAGER", "text": "Tu as besoin que d'une seule page ? Ne paie pas un gros outil. Voici le meilleur du marché." },
-        { "kw": "CARRD", "text": "Carrd : dix-neuf dollars par an, tout inclus. Formulaires, boutons, intégrations, domaines personnalisés." },
-        { "kw": "LES LIMITES", "text": "Ses limites : pas de blog, pas de vrai multi-pages. Pour une landing page ou un portfolio, c'est parfait." }
+        { "kw": "UNE PAGE SUFFIT", "text": "Tu as besoin que d'une seule page ? Ne paie pas un outil à trente dollars par mois. Voici le meilleur rapport qualité-prix du marché." },
+        { "kw": "CARRD PRO", "text": "Carrd Pro : dix-neuf dollars par an. Pas par mois, par an. Ça inclut ton domaine personnalisé, les formulaires de contact, et zéro publicité." },
+        { "kw": "CE QU'ON PEUT FAIRE", "text": "Ce qu'on construit dessus : landing page de lancement, portfolio, CV en ligne, page de lien pour les réseaux, page de précommande. Une page, bien faite, qui convertit." },
+        { "kw": "LES LIMITES", "text": "Les limites, soyons clairs : pas de blog, pas de vrai multi-pages, pas d'e-commerce complet. Dès que ton projet grossit, passe sur Framer ou Webflow." },
+        { "kw": "POUR QUI", "text": "Pour qui ? Tous ceux qui doivent exister en ligne cette semaine sans se compliquer la vie. C'est l'outil du premier pas." }
       ],
-      "cta": "Le lien Carrd est dans ma bio. Et si tu veux du multi-pages, regarde ma vidéo sur Framer.",
+      "cta": "Le lien Carrd est dans ma bio. Et si tu veux du multi-pages, ma vidéo sur Framer est épinglée.",
       "hashtags": ["#carrd", "#landingpage", "#siteweb", "#sanscode", "#freelance"]
     },
     {
       "id": "video-10",
-      "title": "Portfolio de photographe en 12 minutes",
+      "title": "Portfolio de photographe : le tuto complet",
       "product": "Framer",
       "palette": ["#111110", "#57534E"],
+      "accent": "#FDE68A",
       "beats": [
-        { "kw": "PHOTOGRAPHE", "text": "Si tu es photographe sans portfolio, tu perds des clients. En voici un complet, en douze minutes." },
-        { "kw": "LA GALERIE", "text": "Sur Framer : une galerie plein écran, des projets en CMS, et une page contact avec formulaire." },
-        { "kw": "LE RÉSULTAT", "text": "Un site digne d'un studio, sans une ligne de code. Les clients voient ton travail, pas un PDF." }
+        { "kw": "PAS DE PORTFOLIO", "text": "Photographe sans portfolio en ligne, c'est simple : tu perds des clients chaque jour. Voici comment en construire un en douze minutes." },
+        { "kw": "ÉTAPE 1 : LE TEMPLATE", "text": "Étape un : sur Framer, prends un template de galerie photo. Ils sont conçus pour mettre tes images en valeur, en plein écran." },
+        { "kw": "ÉTAPE 2 : LA GALERIE", "text": "Étape deux : utilise le CMS. Tu crées un projet par photo ou par série, avec titre et description. Tu ajoutes une photo, le site se met à jour tout seul." },
+        { "kw": "ÉTAPE 3 : LA PAGE CONTACT", "text": "Étape trois : une page contact avec formulaire et tes tarifs de départ. Le client doit pouvoir te réserver sans t'envoyer un email pour demander le prix." },
+        { "kw": "LE RÉSULTAT", "text": "Résultat : un site digne d'un studio, où le client voit ton travail défiler en plein écran. Ton Instagram attire, ton site convertit." }
       ],
-      "cta": "Template et lien d'essai dans la bio. Ta spécialité, en commentaire ?",
+      "cta": "Template et lien d'essai dans la bio. Ta spécialité photo, en commentaire ?",
       "hashtags": ["#photographe", "#portfolio", "#framer", "#sanscode", "#freelance"]
     },
     {
       "id": "video-11",
-      "title": "Ta landing page est prête ce soir",
+      "title": "La landing page parfaite : la structure exacte",
       "product": "Carrd",
       "palette": ["#1A0B2E", "#D946EF"],
+      "accent": "#F5D0FE",
       "beats": [
-        { "kw": "CE SOIR", "text": "Tu lances un business ? Ta landing page peut être en ligne ce soir. Voici la structure exacte." },
-        { "kw": "STRUCTURE", "text": "Une promesse claire en titre. Trois bénéfices. Un seul bouton d'action. Un témoignage. Rien d'autre." },
-        { "kw": "LE TEST", "text": "Si un visiteur ne comprend pas ton offre en cinq secondes, ta page a échoué. Relis ton titre." }
+        { "kw": "LA STRUCTURE", "text": "Une bonne landing page suit une structure précise. Voici les cinq blocs, dans l'ordre, que tu peux construire ce soir." },
+        { "kw": "BLOC 1 : LA PROMESSE", "text": "Bloc un, en haut : la promesse. Ce que tu fais, pour qui, en une phrase. Exemple : j'aide les freelances à trouver leurs dix premiers clients." },
+        { "kw": "BLOC 2 ET 3", "text": "Bloc deux : trois bénéfices concrets, pas des fonctionnalités. Bloc trois : un seul bouton d'action, bien visible. Un bouton, pas cinq. Cinq boutons, c'est zéro décision." },
+        { "kw": "BLOC 4 ET 5", "text": "Bloc quatre : une preuve. Un témoignage, un chiffre, une capture. Bloc cinq : le formulaire ou le contact, avec le bouton répété une dernière fois." },
+        { "kw": "LE TEST DES 5 SECONDES", "text": "Le test final : montre ta page cinq secondes à quelqu'un, ferme-la, et demande-lui ce que tu vends. S'il ne sait pas répondre, retravaille ton titre." }
       ],
       "cta": "Le lien Carrd pour la construire est dans ma bio. Montre-moi ta page une fois en ligne.",
       "hashtags": ["#landingpage", "#startup", "#carrd", "#marketing", "#entrepreneur"]
     },
     {
       "id": "video-12",
-      "title": "Ce que 10 dollars par mois t'achètent sur Framer",
+      "title": "Framer à 10 $/mois : ce que ça débloque vraiment",
       "product": "Framer",
       "palette": ["#0B1120", "#38BDF8"],
+      "accent": "#BAE6FD",
       "beats": [
-        { "kw": "10 DOLLARS", "text": "Dix dollars par mois sur Framer. Voici exactement ce que ça débloque." },
-        { "kw": "LA LISTE", "text": "Ton domaine personnalisé, dix mille visiteurs par mois, le CMS pour ton blog, et la suppression de la bannière Framer." },
-        { "kw": "LE CALCUL", "text": "Autrement dit : moins qu'un café par semaine pour un vrai site professionnel à ton nom." }
+        { "kw": "10 DOLLARS", "text": "Dix dollars par mois sur Framer. Voici exactement ce que ça débloque, ligne par ligne, pour que tu saches si c'est pour toi." },
+        { "kw": "TON DOMAINE", "text": "Premièrement : ton propre domaine. Au lieu de tonsite.framer.website, tu as tonsite.fr. C'est la différence entre un projet et une vraie présence." },
+        { "kw": "LE CMS", "text": "Deuxièmement : le CMS. Tu peux publier des articles, des projets, des fiches, sans toucher à la mise en page. Dix mille visiteurs par mois inclus." },
+        { "kw": "LE DÉTAIL QUI COMPTE", "text": "Troisièmement : la bannière Framer disparaît. Ton site est entièrement à toi, avec les analytics pour voir d'où viennent tes visiteurs." },
+        { "kw": "LE CALCUL FINAL", "text": "Au final : moins de trois euros par semaine pour un site pro rapide, à ton nom, avec un blog. Le plan gratuit reste là pour tester tout ça d'abord." }
       ],
       "cta": "Le lien d'essai gratuit est dans ma bio. Teste avant de payer, c'est le principe.",
       "hashtags": ["#framer", "#siteweb", "#prix", "#sanscode", "#astuce"]
@@ -170,39 +201,47 @@
       "title": "Le site qui fait passer un freelance pour un pro",
       "product": "Framer",
       "palette": ["#0C0A09", "#F59E0B"],
+      "accent": "#FDE68A",
       "beats": [
-        { "kw": "CONFIANCE", "text": "En tant que freelance, ton site doit inspirer confiance en cinq secondes. Voici la page qui le fait." },
-        { "kw": "LA RECETTE", "text": "Une photo pro. Une phrase d'accroche claire. Trois projets. Deux témoignages. Un bouton prendre rendez-vous." },
-        { "kw": "L'ERREUR", "text": "L'erreur classique : raconter sa vie. Le client cherche une solution, pas ta biographie." }
+        { "kw": "5 SECONDES", "text": "En tant que freelance, ton site a cinq secondes pour inspirer confiance. Voici la page exacte qui y arrive." },
+        { "kw": "BLOC 1 : TOI", "text": "Bloc un : une vraie photo de toi, pas un logo, avec une phrase d'accroche. Les gens embauchent une personne, pas une entreprise anonyme." },
+        { "kw": "BLOC 2 : LES PREUVES", "text": "Bloc deux : trois projets maximum, présentés avec le résultat obtenu. Pas ce que tu as fait : ce que ça a changé pour le client." },
+        { "kw": "BLOC 3 : LES TÉMOIGNAGES", "text": "Bloc trois : deux témoignages avec nom, photo et entreprise. Pas d'anonymats du type client satisfait : ça ne prouve rien." },
+        { "kw": "LE BOUTON FINAL", "text": "Et un seul bouton : prendre rendez-vous, relié à ton agenda. Le client réserve pendant qu'il est convaincu, pas trois jours plus tard." }
       ],
       "cta": "Template et lien d'essai dans la bio. Ta spécialité, en commentaire ?",
       "hashtags": ["#freelance", "#portfolio", "#framer", "#sanscode", "#business"]
     },
     {
       "id": "video-14",
-      "title": "J'ai refait le même site sur 3 outils : verdict",
+      "title": "Le même site sur 3 outils : les chiffres réels",
       "product": "Framer",
       "palette": ["#111827", "#84CC16"],
+      "accent": "#D9F99D",
       "beats": [
-        { "kw": "LE TEST", "text": "J'ai recréé exactement le même site sur trois outils. Voici le verdict, sans langue de bois." },
-        { "kw": "TEMPS", "text": "Temps de réalisation : Carrd quinze minutes, Framer vingt-cinq, Webflow une heure." },
-        { "kw": "RENDU", "text": "Rendu final : Framer le plus beau, Webflow le plus flexible, Carrd le plus efficace pour une page simple." },
-        { "kw": "PRIX", "text": "Prix à l'année : Carrd dix-neuf dollars, Framer et Webflow à partir de dix et quatorze dollars par mois." }
+        { "kw": "LE PROTOCOLE", "text": "J'ai recréé exactement le même site vitrine sur Carrd, Framer et Webflow. Voici les chiffres réels, sans langue de bois." },
+        { "kw": "LE TEMPS", "text": "Le temps de réalisation : Carrd, quinze minutes. Framer, vingt-cinq minutes. Webflow, une heure et dix, à cause de la prise en main." },
+        { "kw": "LE RENDU", "text": "Le rendu : Framer clairement le plus beau, avec les animations fluides. Webflow le plus flexible techniquement. Carrd efficace, sans surprise." },
+        { "kw": "LE PRIX", "text": "Le prix à l'année : Carrd dix-neuf dollars. Framer cent vingt dollars. Webflow cent soixante-huit dollars, par site." },
+        { "kw": "LE VERDICT", "text": "Verdict : une page simple, Carrd. Un site qui impressionne, Framer. Un projet long terme avec du contenu, Webflow. Les trois sont gratuits à tester." }
       ],
       "cta": "Les trois liens d'essai sont dans ma bio. Tu aurais choisi lequel ?",
       "hashtags": ["#comparatif", "#sanscode", "#webdesign", "#siteweb", "#test"]
     },
     {
       "id": "video-15",
-      "title": "Checklist : le site de ton lancement de business",
+      "title": "Lancement de business : ta page en 1 heure",
       "product": "Carrd",
       "palette": ["#0A0F0A", "#22C55E"],
+      "accent": "#BBF7D0",
       "beats": [
-        { "kw": "CHECKLIST", "text": "Tu lances ton activité cette semaine ? Voici la checklist de ton site de lancement." },
-        { "kw": "LES 4 BLOCS", "text": "Un titre qui dit ce que tu fais. Un bouton unique. Deux ou trois preuves. Un moyen de te contacter." },
-        { "kw": "LA RÈGLE", "text": "Une seule action par page. Deux boutons, c'est déjà zéro décision prise par le visiteur." }
+        { "kw": "CETTE SEMAINE", "text": "Tu lances ton activité cette semaine ? Voici la page minimale qu'il te faut, et comment la construire en une heure." },
+        { "kw": "BLOC 1 : LE TITRE", "text": "Bloc un : un titre qui répond à la question, c'est quoi et pour qui. Si un inconnu comprend en cinq secondes, c'est gagné." },
+        { "kw": "BLOC 2 : L'OFFRE", "text": "Bloc deux : ton offre en trois points. Le prix, affiché. Cacher le prix fait fuir plus de clients que ça n'en fait hésiter." },
+        { "kw": "BLOC 3 : L'ACTION", "text": "Bloc trois : une seule action. Réserver, commander, t'écrire. Un seul bouton, répété en haut et en bas de la page." },
+        { "kw": "LA RÈGLE D'OR", "text": "Et la règle d'or : mets cette page en ligne ce soir, même imparfaite. Elle rapportera ses premiers retours pendant que les autres peaufinent pendant des mois." }
       ],
-      "cta": "Le lien pour la construire en une heure est dans ma bio. Enregistre cette vidéo.",
+      "cta": "Le lien pour la construire est dans ma bio. Enregistre cette vidéo et lance-toi.",
       "hashtags": ["#entrepreneur", "#checklist", "#siteweb", "#carrd", "#lancement"]
     }
   ]
