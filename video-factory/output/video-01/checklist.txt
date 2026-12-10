@@ -1,0 +1,5 @@
+[ ] Poster video-01 sur TikTok (caption_tiktok.txt)
+[ ] Poster sur YouTube Shorts (caption_youtube.txt)
+[ ] Poster en Reel Instagram (caption_instagram.txt)
+[ ] Répondre aux 10 premiers commentaires
+[ ] Noter vues + clics dans le tracker

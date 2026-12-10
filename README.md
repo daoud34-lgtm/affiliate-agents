@@ -33,3 +33,20 @@ uv run --env-file .env agents deploy
 
 > « Fais une veille des meilleures offres SaaS à commission récurrente cette semaine,
 > recommande les 3 meilleures, et écris un post LinkedIn pour la première. »
+
+## Module `video-factory`
+
+Usine à vidéos d'affiliation sans visage : génération automatique de vidéos verticales
+(TikTok / Shorts / Reels) avec voix off TTS française, sous-titres mot à mot et fond animé,
+à partir des scripts de `video-factory/plan.json`.
+
+```bash
+cd video-factory
+pip install -r requirements.txt
+python3 factory.py          # génère la vidéo du jour
+python3 factory.py --all    # les 15 vidéos du plan
+python3 scheduler.py        # calendrier de publication 30 jours
+```
+
+Une vidéo de démonstration est incluse dans `video-factory/output/video-01.mp4`.
+Détails dans [`video-factory/README.md`](video-factory/README.md).
